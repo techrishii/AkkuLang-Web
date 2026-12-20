@@ -215,7 +215,10 @@ main > .hero {
     gap: 28px;
     margin-top: 32px
 }
-
+.code{
+    background-color: #333333;
+    border-radius: 4px;
+}
 .card {
     background: var(--card);
     border: 1px solid var(--line);
