@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>AkkuLang : A fun programming language</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav><b>Akku</b><a href="#features">Features</a><a href="#install">Install</a><a href="#faq">Questions</a></nav>
+    <main>
+        <section class="hero" id="install">
+            <h1>AkkuLang</h1>
+            <p>A fun programming language written in C++</p>
+            <p class="made">Made by <a href="https://github.com/techrishii" target="_blank">@techrishii</a></p>
+            <div class="os" id="os"><button aria-pressed="true"
+                    data-c="irm https://raw.githubusercontent.com/techrishii/AkkuLang/main/install.ps1 | iex">Windows</button><button aria-pressed="false"
+                    data-c="curl -fsSL https://raw.githubusercontent.com/techrishii/AkkuLang/main/install.sh | bash">macOS / Linux</button>
+            </div>
+            <div class="term">
+                <code id="cmd">irm https://raw.githubusercontent.com/techrishii/AkkuLang/main/install.ps1 | iex</code>
+                <button class="btn" id="copy">Copy</button>
+            </div>
+            <p class="note">Paste this command in your terminal to install Akkulang.</p>
+        </section>
+        <section id="features">
+            <h2>Documentation</h2>
+            <p style="color:var(--mut)">Bhailang is dynamically typed toy programming language, written in C++.</p>
+            <div class="grid">
+                <div class="card rv">
+                    <h3>General</h3>
+                    <p style="color: white;">Oeee! is the entrypoint for the program and program must end with Bieee!</p>
+                    <div class="shot"><img src="assets/General.png" alt="Theme preview"></div>
+                </div>
+                <div class="card rv">
+                    <h3>Variables</h3>
+                    <p style="color: white;">Variables can be declared using listen. this is a dummy text just to expanfd the texe</p>
+                    <div class="shot"><img src="assets/Variables.png" alt="Theme preview"></div>
+                </div>
+                <div class="card rv">
+                    <h3>Types</h3>
+                    <p style="color: white;">Numbers and strings are like other languages.</p>
+                    <div class="shot"><img src="assets/types.png" alt="Theme preview"></div>
+                </div>
+                <div class="card rv">
+                    <h3>Built-ins</h3>
+                    <p style="color: white;">Use say to print anything to console.</p>
+                    <div class="shot"><img src="assets/builtins.png" alt="Theme preview"></div>
+                </div>
+            </div>
+        </section>
+        <!-- <section id="faq">
+            <h2>Questions</h2>
+            <details>
+                <summary>Can I undo a theme?</summary>
+                <p>Yes. Run <code>tintwave restore</code> to get the original look back.</p>
+            </details>
+            <details>
+                <summary>Does it work after the player updates?</summary>
+                <p>Run <code>tintwave apply</code> again to reapply your setup.</p>
+            </details>
+            <details>
+                <summary>Can I make my own theme?</summary>
+                <p>A theme is one CSS file and a short list of colors.</p>
+            </details>
+        </section> -->
+    </main>
+    <footer>© AkkuLang- 2026, <a href="https://www.instagram.com/_rishii.20/?hl=en" target="_blank">Rishi</a></footer>
+    <script>
+        const $ = s => document.querySelector(s);
+        document.querySelectorAll('#os button').forEach(b => b.onclick = () => { document.querySelectorAll('#os button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#cmd').textContent = b.dataset.c; $('#copy').textContent = 'Copy' });
+        $('#copy').onclick = async e => { try { await navigator.clipboard.writeText($('#cmd').textContent); e.target.textContent = 'Copied' } catch { getSelection().selectAllChildren($('#cmd')); e.target.textContent = 'Selected' } };
+        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); setTimeout(() => e.target.classList.remove('rv', 'in'), 900) } }));
+        document.querySelectorAll('.rv').forEach(el => io.observe(el));
+    </script>
+</body>
+
+</html>
